@@ -112,3 +112,8 @@ def edit_bookmark(request, id):
             form.save()
             return redirect('home')
     return render(request, 'bookmarks/edit.html', {'form': form})
+
+
+
+     git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
