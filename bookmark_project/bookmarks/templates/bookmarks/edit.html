@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+<head><title>Edit Bookmark</title></head>
+<body style="font-family:sans-serif;text-align:center;margin-top:100px;">
+  <h2>✏️ Edit Bookmark</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+  </form>
+  <a href="/">Back</a>
+</body>
+</html>

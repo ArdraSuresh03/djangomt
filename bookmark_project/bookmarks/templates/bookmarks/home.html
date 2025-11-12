@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Your Bookmarks</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'bookmarks/style.css' %}">
+</head>
+<body>
+  <header><h2>🔖 Personal Bookmarking Site</h2></header>
+  <div class="container">
+    <h1>Your Bookmarks</h1>
+
+    <h2>Add New Bookmark</h2>
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Add</button>
+    </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <h2>Search</h2>
+    <form method="GET">
+      <input type="text" name="q" placeholder="Search title or URL">
+      <button type="submit">Search</button>
+    </form>
+
+    <ul>
+      {% for b in bookmarks %}
+        <li>
+          <span><a href="{{ b.url }}">{{ b.title }}</a> — added at {{ b.created_at }}</span>
+          <span><a href="{% url 'edit' b.id %}">Edit</a> | <a href="{% url 'delete' b.id %}">Delete</a></span>
+        </li>
+      {% empty %}
+        <p>No bookmarks yet.</p>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>
